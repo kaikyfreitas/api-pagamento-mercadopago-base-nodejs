@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Status do Pagamento</title>
+</head>
+<body>
+    <h1>Status do seu Pagamento</h1>
+    <p id="status"></p>
+    <script>
+        // Pega os parâmetros da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const paymentId = urlParams.get('payment_id');
+
+        const statusElement = document.getElementById('status');
+
+        if (status === 'approved') {
+            statusElement.textContent = `Pagamento aprovado! ID do pagamento: ${paymentId}`;
+        } else if (status === 'pending') {
+            statusElement.textContent = `Pagamento pendente. Aguardando confirmação. ID do pagamento: ${paymentId}`;
+        } else {
+            statusElement.textContent = `Pagamento rejeitado. Por favor, tente novamente.`;
+        }
+    </script>
+</body>
+</html>

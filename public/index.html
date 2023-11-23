@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Checkout Mercado Pago</title>
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+  </head>
+  <body>
+    <h1>Produto Exemplo MP</h1>
+    <p>Preço: R$ 15,00</p>
+    <div id="wallet_container"></div>
+
+    <script>
+      // Cole sua PUBLIC KEY de teste aqui
+      const mp = new MercadoPago('TEST-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx');
+
+      // Função para criar a preferência de pagamento no backend
+      async function createPreference() {
+        try {
+          const response = await fetch('/create_preference', {
+            method: 'POST'
+          });
+          const preference = await response.json();
+          return preference.id;
+        } catch (error) {
+          alert('Erro ao criar a preferência de pagamento.');
+          console.error(error);
+        }
+      }
+
+      // Função para renderizar o botão de pagamento
+      async function renderPaymentButton() {
+        const preferenceId = await createPreference();
+        if (preferenceId) {
+          mp.bricks().create("wallet", "wallet_container", {
+            initialization: {
+              preferenceId: preferenceId,
+            },
+          });
+        }
+      }
+
+      renderPaymentButton();
+    </script>
+  </body>
+</html>
